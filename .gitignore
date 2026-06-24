@@ -11,11 +11,11 @@ yarn-error.log*
 
 # OLD DASHBOARD FILES - DO NOT COMMIT (deprecated static HTML dashboard)
 # These were replaced by the React/Vite frontend and should never be re-added
-index.html
-styles.css
-page.css
-sidebar.css
-header.css
+/index.html
+/styles.css
+/page.css
+/sidebar.css
+/header.css
 
 # OLD DOCUMENTATION - DO NOT COMMIT (obsolete)
 # These documents refer to outdated implementations and should not be tracked
