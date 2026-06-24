@@ -1,0 +1,16 @@
+﻿/* =========================
+SYSTEM LOGS PAGE CARD
+========================= */
+
+.system-logs-page-card {
+  min-height: 100%;
+}
+
+.system-logs-page-card .page-title {
+  letter-spacing: 0.02em;
+}
+
+.system-logs-page-card .page-description {
+  color: #475569;
+}
+

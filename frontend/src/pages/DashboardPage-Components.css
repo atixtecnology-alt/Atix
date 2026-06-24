@@ -1,0 +1,241 @@
+/* =========================
+DASHBOARD PAGE LAYOUT
+========================= */
+
+.dashboard-page-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-height: fit-content;
+}
+
+.dashboard-header__date {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 18px;
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  background-color: rgba(241, 245, 249, 0.8);
+  padding: 9px 13px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+  font-size: 11px;
+  color: #475569;
+}
+
+.dashboard-header__date-text {
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.dashboard-header__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: #0f172a;
+  padding: 9px 14px;
+  font-size: 11px;
+  font-weight: 600;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.dashboard-header__button:hover {
+  background-color: #1e293b;
+  transform: translateY(-2px);
+}
+
+.dashboard-stats-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .dashboard-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.dashboard-stats-grid .kpi-card,
+.dashboard-stats-grid .patients-card,
+.dashboard-stats-grid .reports-card,
+.dashboard-stats-grid .revenue-card,
+.dashboard-stats-grid .alerts-card {
+  padding: 20px;
+  min-height: 128px;
+}
+
+.dashboard-stats-grid .kpi-card__icon {
+  height: 44px;
+  width: 44px;
+}
+
+.dashboard-stats-grid .stat-card__icon-svg,
+.dashboard-stats-grid .kpi-card__icon-svg {
+  height: 16px;
+  width: 16px;
+}
+
+.dashboard-stats-grid .kpi-card__title {
+  margin-bottom: 10px;
+  font-size: 11px;
+}
+
+.dashboard-stats-grid .kpi-card__meta-row {
+  margin-top: 10px;
+  gap: 8px;
+}
+
+.dashboard-stats-grid .kpi-card__meta {
+  gap: 0.6rem;
+}
+
+.dashboard-stats-grid .kpi-card__value {
+  font-size: 32px;
+}
+
+.dashboard-stats-grid .kpi-card__change {
+  padding: 3px 10px;
+  font-size: 12px;
+}
+
+.dashboard-stats-grid .kpi-card__compare {
+  margin-top: 10px;
+  font-size: 12px;
+}
+
+@media (min-width: 1280px) {
+  .dashboard-stats-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.dashboard-analytics-grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .dashboard-analytics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .dashboard-analytics-grid {
+    grid-template-columns: 1.5fr 1.2fr 0.9fr;
+  }
+}
+
+.dashboard-analytics-left {
+  display: grid;
+  gap: 18px;
+}
+
+.dashboard-analytics-right {
+  display: grid;
+  gap: 18px;
+  justify-self: start;
+  max-width: 19rem;
+}
+
+.dashboard-bottom-grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: 1fr;
+  align-items: start;
+  grid-auto-rows: minmax(min-content, auto);
+}
+
+@media (min-width: 1024px) {
+  .dashboard-bottom-grid {
+    grid-template-columns: 1fr 20rem;
+  }
+}
+
+.dashboard-patients-section {
+  border-radius: 24px;
+  max-height: fit-content;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  background-color: #ffffff;
+  padding: 1.5rem;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.dashboard-patients-header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+@media (min-width: 768px) {
+  .dashboard-patients-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+  }
+}
+
+.dashboard-patients-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+}
+
+.dashboard-patients-subtitle {
+  margin: 0.5rem 0 0 0;
+  font-size: 0.875rem;
+  color: #64748b;
+}
+
+.dashboard-patients-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #000000;
+  padding: 0.72rem 1rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: white;
+  cursor: pointer;
+  transition: all 220ms ease;
+  border: 1px solid transparent;
+  min-height: 40px;
+}
+
+.dashboard-patients-button:hover {
+  transform: translateY(-2px);
+  background: #1e293b;
+  box-shadow: 0 8px 16px rgba(15, 23, 42, 0.15);
+}
+
+.dashboard-ai-card {
+  justify-self: end;
+  align-self: start;
+  width: 100%;
+}
+
+@media (max-width: 640px) {
+  .dashboard-header-card {
+    padding: 16px;
+  }
+
+  .dashboard-header__title {
+    font-size: 24px;
+  }
+
+  .dashboard-patients-section {
+    padding: 16px;
+  }
+}

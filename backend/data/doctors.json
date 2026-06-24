@@ -1,0 +1,14 @@
+[
+  {
+    "id": "DR-1781406661182",
+    "firstName": "Dr",
+    "lastName": "Roy",
+    "email": "Roy@gmail.com",
+    "phone": "8523697412",
+    "specialty": "Pathology",
+    "licenseNumber": "mchi546813268",
+    "createdAt": "2026-06-14T03:11:01.182Z",
+    "updatedAt": "2026-06-21T10:28:09.930Z",
+    "address": "Rajeev nagar gali no 3"
+  }
+]

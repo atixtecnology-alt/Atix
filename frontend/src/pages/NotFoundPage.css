@@ -1,0 +1,16 @@
+﻿/* =========================
+NOT FOUND PAGE CARD
+========================= */
+
+.not-found-page-card {
+  min-height: 100%;
+}
+
+.not-found-page-card .page-title {
+  letter-spacing: 0.02em;
+}
+
+.not-found-page-card .page-description {
+  color: #475569;
+}
+

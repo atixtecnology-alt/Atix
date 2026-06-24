@@ -1,0 +1,12 @@
+.dashboard-header-card {
+  min-height: fit-content;
+}
+
+.dashboard-header-card .page-title {
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+}
+
+.dashboard-header-card .page-description {
+  color: #475569;
+}

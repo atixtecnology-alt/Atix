@@ -1,0 +1,348 @@
+/* Share Report Modal */
+
+.share-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1100;
+  padding: 1.5rem;
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.share-modal {
+  background: #ffffff;
+  border-radius: 28px;
+  width: min(100%, 600px);
+  max-width: 600px;
+  box-shadow: 0 30px 60px rgba(15, 23, 42, 0.15), 0 0 1px rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+  animation: slideUp 0.4s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Header */
+.share-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.75rem 2rem 1.5rem;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.7);
+}
+
+.share-modal-header-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex: 1;
+}
+
+.share-modal-icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  background: linear-gradient(180deg, rgba(237, 233, 254, 0.95) 0%, rgba(249, 241, 255, 0.95) 100%);
+  border-radius: 16px;
+  flex-shrink: 0;
+}
+
+.share-modal-icon {
+  color: #7c3aed;
+  width: 24px;
+  height: 24px;
+}
+
+.share-modal-header-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.share-modal-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.3;
+}
+
+.share-modal-subtitle {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.share-modal-close {
+  background: rgba(248, 250, 252, 1);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  cursor: pointer;
+  color: #475569;
+  padding: 0.55rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  transition: background-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.share-modal-close:hover {
+  background: #eef2ff;
+  color: #312e81;
+  transform: translateY(-1px);
+}
+
+/* QR Code Section */
+.share-modal-qr-section {
+  padding: 1.75rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.share-modal-qr-label {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.share-modal-phone-icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(180deg, rgba(237, 233, 254, 0.95) 0%, rgba(249, 241, 255, 0.95) 100%);
+  border-radius: 16px;
+  flex-shrink: 0;
+}
+
+.share-modal-phone-icon {
+  color: #7c3aed;
+  width: 22px;
+  height: 22px;
+}
+
+.share-modal-qr-label-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+}
+
+.share-modal-qr-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #0f172a;
+  line-height: 1.4;
+}
+
+.share-modal-qr-desc {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+.share-modal-qr-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2.5rem 2rem;
+  background: rgba(237, 233, 254, 0.65);
+  border-radius: 22px;
+  border: 1px solid rgba(167, 139, 250, 0.25);
+}
+
+.share-modal-qr {
+  width: 160px;
+  height: 160px;
+  object-fit: contain;
+  display: block;
+  background: #ffffff;
+  padding: 6px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+/* Share Buttons */
+.share-modal-buttons {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.75rem;
+  padding: 1.5rem 2rem;
+  border-top: 1px solid rgba(226, 232, 240, 0.6);
+}
+
+.share-modal-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem 0.75rem;
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  background: #ffffff;
+  border-radius: 18px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #475569;
+  min-height: 108px;
+}
+
+.share-modal-button:hover {
+  background: #f8fafc;
+  border-color: rgba(203, 213, 225, 1);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(15, 23, 42, 0.08);
+}
+
+.share-button-icon {
+  width: 28px;
+  height: 28px;
+}
+
+.share-button-label {
+  display: block;
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* Button colors */
+.share-modal-button--whatsapp .share-button-icon {
+  color: #25d366;
+}
+
+.share-modal-button--email .share-button-icon {
+  color: #2563eb;
+}
+
+.share-modal-button--message .share-button-icon {
+  color: #0ea5e9;
+}
+
+.share-modal-button--copy .share-button-icon {
+  color: #8b5cf6;
+}
+
+.share-modal-button--invite .share-button-icon {
+  color: #f97316;
+}
+
+/* Security Message */
+.share-modal-security {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1.5rem 2rem 1.75rem;
+  background: rgba(248, 250, 252, 0.9);
+  border-top: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.security-icon {
+  width: 24px;
+  height: 24px;
+  color: #8b5cf6;
+  flex-shrink: 0;
+}
+
+.share-modal-security-text {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #475569;
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .share-modal {
+    width: calc(100% - 1.5rem);
+    max-width: none;
+    border-radius: 20px;
+  }
+
+  .share-modal-header {
+    padding: 1.25rem 1.5rem;
+    gap: 1rem;
+  }
+
+  .share-modal-icon-wrapper {
+    width: 44px;
+    height: 44px;
+  }
+
+  .share-modal-title {
+    font-size: 1.125rem;
+  }
+
+  .share-modal-qr-section,
+  .share-modal-buttons,
+  .share-modal-security {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .share-modal-buttons {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.6rem;
+    padding: 1.25rem 1.5rem;
+  }
+
+  .share-modal-button {
+    padding: 0.75rem 0.5rem;
+    font-size: 0.7rem;
+  }
+
+  .share-button-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .share-modal-qr-container {
+    padding: 1.5rem 1rem;
+  }
+
+  .share-modal-qr {
+    width: 140px;
+    height: 140px;
+  }
+
+  .share-modal-phone-icon-wrapper {
+    width: 40px;
+    height: 40px;
+  }
+
+  .share-modal-phone-icon {
+    width: 20px;
+    height: 20px;
+  }
+}

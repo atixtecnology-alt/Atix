@@ -1,0 +1,349 @@
+/* =========================
+ANALYTICS PAGE LAYOUT
+========================= */
+
+.analytics-page-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-height: fit-content;
+}
+
+.analytics-page-header-card {
+  min-height: fit-content;
+  max-height: fit-content;
+  border-radius: var(--card-radius);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background-color: rgba(255, 255, 255, 0.7);
+  padding: 17px;
+  box-shadow: 0 10px 40px rgba(15, 23, 42, 0.08);
+  backdrop-filter: blur(calc(var(--glass-blur) / 1.2));
+}
+
+.analytics-grid-two {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 1024px) {
+  .analytics-grid-two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.analytics-grid-three {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .analytics-grid-three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .analytics-grid-three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* =========================
+GLASSMORPHIC CARD PANEL
+========================= */
+.analytics-card-panel {
+  border-radius: var(--card-radius);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background-color: rgba(255, 255, 255, 0.8);
+  padding: var(--card-padding);
+  box-shadow: var(--card-shadow);
+  backdrop-filter: blur(var(--glass-blur));
+  display: flex;
+  flex-direction: column;
+  transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform, box-shadow;
+}
+
+.analytics-card-panel:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.12);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.analytics-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+  gap: 1rem;
+}
+
+.analytics-card-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #0f172a;
+  margin: 0;
+}
+
+.analytics-card-subtitle {
+  font-size: 0.85rem;
+  color: #64748b;
+  margin: 0.25rem 0 0 0;
+}
+
+/* =========================
+DOCTOR REFERRAL LEADERBOARD
+========================= */
+.referral-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  flex: 1;
+}
+
+.referral-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(226, 232, 240, 0.6);
+  background-color: rgba(255, 255, 255, 0.4);
+  transition: all 200ms ease;
+}
+
+.referral-item:hover {
+  background-color: rgba(255, 255, 255, 0.8);
+  border-color: rgba(79, 124, 255, 0.2);
+  transform: translateX(4px);
+}
+
+.referral-rank {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background-color: #f1f5f9;
+  color: #475569;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.referral-rank.rank-1 {
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  color: white;
+}
+
+.referral-rank.rank-2 {
+  background: linear-gradient(135deg, #cbd5e1, #94a3b8);
+  color: white;
+}
+
+.referral-rank.rank-3 {
+  background: linear-gradient(135deg, #ca8a04, #a16207);
+  color: white;
+}
+
+.referral-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.referral-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.referral-specialty {
+  font-size: 0.75rem;
+  color: #64748b;
+  margin: 0;
+}
+
+.referral-stats {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.referral-rev {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.referral-count {
+  font-size: 0.75rem;
+  color: #4f7cff;
+  font-weight: 500;
+}
+
+/* =========================
+DEMOGRAPHICS PROGRESS BARS
+========================= */
+.demographics-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.demo-group-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #334155;
+  margin-bottom: 0.4rem;
+}
+
+.demo-progress-bar {
+  width: 100%;
+  height: 0.5rem;
+  border-radius: 999px;
+  background-color: #f1f5f9;
+  overflow: hidden;
+}
+
+.demo-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* =========================
+AI LIS INSIGHTS PANEL
+========================= */
+.insights-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.insight-card {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.875rem;
+  border-radius: 1rem;
+  border: 1px solid transparent;
+  align-items: flex-start;
+  transition: transform 200ms ease;
+}
+
+.insight-card:hover {
+  transform: scale(1.01);
+}
+
+.insight-card.warning {
+  background-color: #fffbeb;
+  border-color: #fde68a;
+  color: #92400e;
+}
+
+.insight-card.info {
+  background-color: #f0f9ff;
+  border-color: #bae6fd;
+  color: #075985;
+}
+
+.insight-card.success {
+  background-color: #f0fdf4;
+  border-color: #bbf7d0;
+  color: #166534;
+}
+
+.insight-card.danger {
+  background-color: #fef2f2;
+  border-color: #fecaca;
+  color: #991b1b;
+}
+
+.insight-icon {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.insight-text {
+  font-size: 0.825rem;
+  line-height: 1.4;
+  margin: 0;
+  font-weight: 500;
+}
+
+/* =========================
+POPULAR TESTS TABLE
+========================= */
+.popular-tests-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.popular-tests-table th {
+  padding: 0.75rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748b;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.popular-tests-table td {
+  padding: 0.875rem 1rem;
+  font-size: 0.85rem;
+  color: #334155;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.popular-tests-table tr:last-child td {
+  border-bottom: none;
+}
+
+.popular-tests-table tr:hover td {
+  background-color: rgba(248, 250, 252, 0.6);
+  color: #0f172a;
+}
+
+.test-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.625rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.test-badge.hematology {
+  background-color: rgba(59, 130, 246, 0.1);
+  color: #1d4ed8;
+}
+
+.test-badge.biochemistry {
+  background-color: rgba(139, 92, 246, 0.1);
+  color: #6d28d9;
+}
+
+.test-badge.microbiology {
+  background-color: rgba(16, 185, 129, 0.1);
+  color: #047857;
+}
+
+.test-badge.serology {
+  background-color: rgba(245, 158, 11, 0.1);
+  color: #b45309;
+}
+
+.test-badge.other {
+  background-color: rgba(148, 163, 184, 0.1);
+  color: #475569;
+}

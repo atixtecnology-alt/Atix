@@ -1,0 +1,122 @@
+/* =========================
+KPI CARD
+========================= */
+
+.kpi-card,
+.patients-card,
+.reports-card,
+.revenue-card,
+.alerts-card {
+  border-radius: var(--card-radius);
+  border: var(--border-strong);
+  background-color: var(--background-surface);
+  padding: var(--card-padding);
+  min-height: var(--kpi-card-height);
+  box-shadow: var(--card-shadow);
+  backdrop-filter: blur(var(--glass-blur));
+  transition: transform 0.35s cubic-bezier(.2,.8,.2,1), box-shadow 0.35s cubic-bezier(.2,.8,.2,1);
+  will-change: transform, box-shadow;
+}
+
+.kpi-card:hover,
+.patients-card:hover,
+.reports-card:hover,
+.revenue-card:hover,
+.alerts-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.12);
+}
+
+.kpi-card__icon {
+  transition: transform 0.35s cubic-bezier(.2,.8,.2,1), box-shadow 0.35s cubic-bezier(.2,.8,.2,1);
+}
+
+.kpi-card:hover .kpi-card__icon,
+.patients-card:hover .kpi-card__icon,
+.reports-card:hover .kpi-card__icon,
+.revenue-card:hover .kpi-card__icon,
+.alerts-card:hover .kpi-card__icon {
+  transform: translateY(-4px) scale(1.04);
+  box-shadow: 0 18px 48px rgba(15, 23, 42, 0.18);
+}
+
+.kpi-card__icon {
+  display: inline-flex;
+  height: 56px;
+  width: 56px;
+  align-items: center;
+  justify-content: center;
+  border-radius: calc(var(--card-radius) / 2);
+  color: white;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.15);
+  /* Use Tailwind gradient variables when available */
+  background-image: linear-gradient(135deg, var(--tw-gradient-from, #10b981), var(--tw-gradient-to, #06b6d4));
+  background-size: cover;
+}
+
+.stat-card__icon-svg,
+.kpi-card__icon-svg {
+  height: 20px;
+  width: 20px;
+  display: block;
+  stroke: currentColor;
+  fill: none;
+}
+
+.kpi-card__title {
+  margin-top: 0;
+  font-size: 14px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.024em;
+  color: #64748b;
+  margin-bottom: 12px;
+}
+
+.kpi-card__meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.kpi-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 1;
+}
+
+.kpi-card__value {
+  font-size: 30px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.kpi-card__change {
+  border-radius: 9999px;
+  padding: 4px 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.kpi-card__change.positive {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.kpi-card__change.negative {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+.kpi-card__compare {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #64748b;
+}
+
+.kpi-card__icon {
+  flex-shrink: 0;
+}

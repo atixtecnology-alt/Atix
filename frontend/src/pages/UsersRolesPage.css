@@ -1,0 +1,16 @@
+﻿/* =========================
+USERS & ROLES PAGE CARD
+========================= */
+
+.users-roles-page-card {
+  min-height: 100%;
+}
+
+.users-roles-page-card .page-title {
+  letter-spacing: 0.02em;
+}
+
+.users-roles-page-card .page-description {
+  color: #475569;
+}
+

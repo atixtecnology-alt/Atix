@@ -1,0 +1,474 @@
+/* =========================
+PATIENT FILTERS
+========================= */
+
+.patient-filters-container {
+  width: 100%;
+  max-width: 100%;
+  overflow: visible;
+}
+
+.patient-filters-bar {
+  display: flex;
+  gap: 0.625rem;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  padding: 1.25rem;
+  border-radius: 1.5rem;
+  border: 1px solid rgba(203, 213, 225, 0.7);
+  background: linear-gradient(135deg, rgba(248, 251, 255, 0.95) 0%, rgba(241, 245, 249, 0.9) 100%);
+  backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+
+.patient-filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: fit-content;
+  position: relative;
+}
+
+.patient-filter-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #64748b;
+  opacity: 0.85;
+}
+
+.patient-filter-button,
+.patient-filter-select {
+  padding: 0.625rem 0.875rem;
+  border-radius: 0.875rem;
+  border: 1px solid rgba(203, 213, 225, 0.8);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 251, 255, 0.85) 100%);
+  color: #1e293b;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+
+.patient-filter-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: fit-content;
+  white-space: nowrap;
+}
+
+.patient-filter-button:hover {
+  border-color: rgba(79, 124, 255, 0.5);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 251, 255, 0.9) 100%);
+  box-shadow: 0 4px 12px rgba(79, 124, 255, 0.12);
+  transform: translateY(-1px);
+  color: #0f172a;
+}
+
+.patient-filter-button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(79, 124, 255, 0.08);
+}
+
+.patient-filter-button svg {
+  width: 1rem;
+  height: 1rem;
+  color: #64748b;
+  flex-shrink: 0;
+}
+
+.patient-filter-button:hover svg {
+  color: #4f7cff;
+}
+
+.patient-filter-select {
+  min-width: 150px;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%2364748b' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.6rem center;
+  padding-right: 2rem;
+  background-color: transparent;
+}
+
+.patient-filter-select:hover,
+.patient-filter-select:focus {
+  border-color: rgba(79, 124, 255, 0.5);
+  background-color: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 251, 255, 0.9) 100%);
+  outline: none;
+  box-shadow: 0 4px 12px rgba(79, 124, 255, 0.12);
+  color: #0f172a;
+}
+
+.patient-filter-select option {
+  color: #1e293b;
+  background: white;
+  padding: 0.5rem;
+}
+
+.patient-filter-reset {
+  padding: 0.625rem 0.875rem;
+  border-radius: 0.875rem;
+  border: 1px solid rgba(203, 213, 225, 0.8);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.85) 0%, rgba(248, 251, 255, 0.8) 100%);
+  color: #64748b;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+
+.patient-filter-reset:hover {
+  border-color: rgba(239, 68, 68, 0.4);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 251, 255, 0.9) 100%);
+  color: #ef4444;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.1);
+  transform: translateY(-1px);
+}
+
+.patient-filter-reset:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(239, 68, 68, 0.08);
+}
+
+.patient-filter-reset svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  flex-shrink: 0;
+}
+
+.patient-filter-new-patient {
+  padding: 0.625rem 0.875rem;
+  border-radius: 0.875rem;
+  border: 1px solid rgba(79, 124, 255, 0.5);
+  background: linear-gradient(135deg, rgba(79, 124, 255, 0.1) 0%, rgba(79, 124, 255, 0.05) 100%);
+  color: #0369a1;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+  box-shadow: 0 1px 3px rgba(79, 124, 255, 0.08);
+}
+
+.patient-filter-new-patient:hover {
+  border-color: rgba(79, 124, 255, 0.8);
+  background: linear-gradient(135deg, rgba(79, 124, 255, 0.15) 0%, rgba(79, 124, 255, 0.1) 100%);
+  color: #0369a1;
+  box-shadow: 0 4px 12px rgba(79, 124, 255, 0.15);
+  transform: translateY(-1px);
+}
+
+.patient-filter-new-patient:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(79, 124, 255, 0.1);
+}
+
+.patient-filter-new-patient svg {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+.patient-filter-search-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 0.875rem;
+  border-radius: 0.875rem;
+  border: 1px solid rgba(203, 213, 225, 0.8);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 251, 255, 0.85) 100%);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+  min-width: 200px;
+}
+
+.patient-filter-search-wrapper:hover,
+.patient-filter-search-wrapper:focus-within {
+  border-color: rgba(79, 124, 255, 0.5);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 251, 255, 0.9) 100%);
+  box-shadow: 0 4px 12px rgba(79, 124, 255, 0.12);
+}
+
+.patient-filter-search-icon {
+  width: 1rem;
+  height: 1rem;
+  color: #64748b;
+  flex-shrink: 0;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.patient-filter-search-wrapper:focus-within .patient-filter-search-icon {
+  color: #4f7cff;
+}
+
+.patient-filter-search-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #1e293b;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.patient-filter-search-input::placeholder {
+  color: #cbd5e1;
+}
+
+.patient-filter-search-input:focus {
+  color: #0f172a;
+}
+
+.patient-filter-export {
+  padding: 0.625rem 0.875rem;
+  border-radius: 0.875rem;
+  border: 1px solid rgba(79, 124, 255, 0.5);
+  background: linear-gradient(135deg, rgba(79, 124, 255, 0.1) 0%, rgba(79, 124, 255, 0.05) 100%);
+  color: #0369a1;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+  box-shadow: 0 1px 3px rgba(79, 124, 255, 0.08);
+}
+
+.patient-filter-export:hover {
+  border-color: rgba(79, 124, 255, 0.8);
+  background: linear-gradient(135deg, rgba(79, 124, 255, 0.15) 0%, rgba(79, 124, 255, 0.1) 100%);
+  color: #0369a1;
+  box-shadow: 0 4px 12px rgba(79, 124, 255, 0.15);
+  transform: translateY(-1px);
+}
+
+.patient-filter-export:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(79, 124, 255, 0.1);
+}
+
+.patient-filter-export svg {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+@media (max-width: 1280px) {
+  .patient-filters-bar {
+    gap: 0.5rem;
+    padding: 1rem;
+  }
+
+  .patient-filter-select {
+    min-width: 140px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .patient-filters-bar {
+    gap: 0.625rem;
+    padding: 0.875rem;
+  }
+
+  .patient-filter-group {
+    gap: 0.25rem;
+  }
+
+  .patient-filter-button,
+  .patient-filter-select {
+    padding: 0.5625rem 0.75rem;
+    font-size: 0.75rem;
+  }
+
+  .patient-filter-label {
+    font-size: 0.6rem;
+  }
+
+  .patient-filter-search-wrapper {
+    min-width: 180px;
+    padding: 0.5625rem 0.75rem;
+  }
+
+  .patient-filter-search-input {
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .patient-filters-bar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.75rem;
+  }
+
+  .patient-filter-button,
+  .patient-filter-select,
+  .patient-filter-reset,
+  .patient-filter-new-patient,
+  .patient-filter-export {
+    min-width: auto;
+    flex-shrink: 0;
+    padding: 0.5rem 0.65rem;
+    font-size: 0.75rem;
+  }
+
+  .patient-filter-select {
+    min-width: 120px;
+  }
+
+  .patient-filter-search-wrapper {
+    min-width: 160px;
+    padding: 0.5rem 0.65rem;
+  }
+
+  .patient-filter-search-input {
+    font-size: 0.75rem;
+  }
+
+  .patient-filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .patient-filter-label {
+    display: none;
+  }
+}
+
+/* =========================
+DATE PICKER MODAL
+========================= */
+
+.patient-filter-date-picker-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.patient-filter-date-picker-modal {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 251, 255, 0.95) 100%);
+  border-radius: 1rem;
+  border: 1px solid rgba(203, 213, 225, 0.5);
+  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.15);
+  padding: 1.5rem;
+  max-width: 400px;
+  width: 90%;
+}
+
+.patient-filter-date-picker-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #0f172a;
+  margin-bottom: 1.25rem;
+}
+
+.patient-filter-date-picker-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.patient-filter-date-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.patient-filter-date-input-group label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.patient-filter-date-input {
+  padding: 0.625rem 0.875rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(203, 213, 225, 0.8);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 251, 255, 0.85) 100%);
+  color: #1e293b;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.patient-filter-date-input:focus {
+  outline: none;
+  border-color: rgba(79, 124, 255, 0.5);
+  box-shadow: 0 0 0 3px rgba(79, 124, 255, 0.08);
+}
+
+.patient-filter-date-picker-actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+}
+
+.patient-filter-date-picker-button {
+  padding: 0.625rem 1.25rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(203, 213, 225, 0.8);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 251, 255, 0.85) 100%);
+  color: #475569;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.patient-filter-date-picker-button:hover {
+  border-color: rgba(203, 213, 225, 1);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+  transform: translateY(-1px);
+}
+
+.patient-filter-date-picker-button:active {
+  transform: translateY(0);
+}
+
+.patient-filter-date-picker-button--apply {
+  border-color: rgba(79, 124, 255, 0.5);
+  background: linear-gradient(135deg, rgba(79, 124, 255, 0.1) 0%, rgba(79, 124, 255, 0.05) 100%);
+  color: #0369a1;
+  font-weight: 700;
+}
+
+.patient-filter-date-picker-button--apply:hover {
+  border-color: rgba(79, 124, 255, 0.8);
+  background: linear-gradient(135deg, rgba(79, 124, 255, 0.15) 0%, rgba(79, 124, 255, 0.1) 100%);
+  box-shadow: 0 4px 12px rgba(79, 124, 255, 0.15);
+}

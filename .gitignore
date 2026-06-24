@@ -1,0 +1,40 @@
+node_modules/
+dist/
+frontend/dist/
+backend/dist/
+.env
+.env.local
+.DS_Store
+npm-debug.log*
+yarn-error.log*
+.vscode/
+
+# OLD DASHBOARD FILES - DO NOT COMMIT (deprecated static HTML dashboard)
+# These were replaced by the React/Vite frontend and should never be re-added
+index.html
+styles.css
+page.css
+sidebar.css
+header.css
+
+# OLD DOCUMENTATION - DO NOT COMMIT (obsolete)
+# These documents refer to outdated implementations and should not be tracked
+COMPONENT_VISUAL_GUIDE.md
+FILE_CHANGES_OVERVIEW.md
+FIX_SUMMARY.md
+GLASSMORPHISM_DELIVERY_SUMMARY.md
+GLASSMORPHISM_DESIGN_SPECIFICATIONS.md
+GLASSMORPHISM_IMPLEMENTATION_SUMMARY.md
+GLASSMORPHISM_SELECT_QUICK_REFERENCE.md
+IMPLEMENTATION_CHECKLIST.md
+PATCH_SUMMARY.md
+
+# Backup folder (if created during cleanup)
+backup_old_dashboard/
+
+# Local databases and temp files
+*.db
+*.db-journal
+*.sqlite
+vite.config.ts.timestamp-*
+

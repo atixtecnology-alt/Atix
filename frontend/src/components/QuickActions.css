@@ -1,0 +1,113 @@
+/* =========================
+QUICK ACTIONS CARD
+========================= */
+
+.dashboard-quick-actions-card {
+  border-radius: var(--card-radius);
+  border: var(--border-strong);
+  background-color: var(--background-surface);
+  padding: 18px;
+  box-shadow: var(--card-shadow);
+  backdrop-filter: blur(var(--glass-blur));
+}
+
+.dashboard-quick-actions-card__title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.dashboard-quick-actions-card__subtitle {
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.dashboard-quick-actions-card__grid {
+  margin-top: 1.05rem;
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .dashboard-quick-actions-card__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.dashboard-quick-actions-card__button {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  border-radius: 1.5rem;
+  border: var(--border-soft);
+  background-color: rgba(241, 245, 249, 0.8);
+  padding: 0.85rem;
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #1e293b;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-height: 3.2rem;
+}
+
+.dashboard-quick-actions-card__button:hover {
+  transform: translateY(-2px);
+  background-color: white;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
+}
+
+.dashboard-quick-actions-card__button-icon-container {
+  display: grid;
+  height: 2.15rem;
+  width: 2.15rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 1rem;
+  background-color: #e2e8f0;
+  color: #475569;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+.dashboard-quick-actions-card__button:hover .dashboard-quick-actions-card__button-icon-container {
+  background-color: #cbd5e1;
+}
+
+/* Icon Color Variants */
+.icon-blue {
+  background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%);
+    color: #7c3aed;
+}
+
+.icon-purple {
+  background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%);
+  color: #7c3aed;
+}
+
+.icon-green {
+  background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+  color: #16a34a;
+}
+
+.icon-orange {
+  background: linear-gradient(135deg, #fed7aa 0%, #fed7aa 100%);
+  color: #ea580c;
+}
+
+.icon-pink {
+  background: linear-gradient(135deg, #fbcfe8 0%, #f9a8d4 100%);
+  color: #be185d;
+}
+
+.icon-cyan {
+  background: linear-gradient(135deg, #cffafe 0%, #a5f3fc 100%);
+  color: #0891b2;
+}
+
+.dashboard-quick-actions-card__button-text {
+  font-size: 0.75rem;
+  font-weight: 600;
+}

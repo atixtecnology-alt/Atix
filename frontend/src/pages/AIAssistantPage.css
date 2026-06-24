@@ -1,0 +1,16 @@
+﻿/* =========================
+AI ASSISTANT PAGE CARD
+========================= */
+
+.ai-assistant-page-card {
+  min-height: 100%;
+}
+
+.ai-assistant-page-card .page-title {
+  letter-spacing: 0.02em;
+}
+
+.ai-assistant-page-card .page-description {
+  color: #475569;
+}
+

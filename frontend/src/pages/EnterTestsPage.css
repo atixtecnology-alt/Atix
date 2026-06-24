@@ -1,0 +1,651 @@
+.enter-tests-page {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.enter-tests-header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 14px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(248, 251, 255, 0.7) 100%);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(30px);
+  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.08);
+}
+
+.enter-tests-back-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(203, 213, 225, 0.7);
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(248, 251, 255, 0.75) 100%);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.enter-tests-back-button:hover {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 251, 255, 0.9) 100%);
+  border-color: rgba(79, 124, 255, 0.4);
+  box-shadow: 0 8px 20px rgba(79, 124, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+.enter-tests-back-button svg {
+  width: 20px;
+  height: 20px;
+  color: #334155;
+}
+
+.enter-tests-patient-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex: 1;
+}
+
+.enter-tests-patient-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #4F7CFF, #7C5CFF);
+  color: white;
+  font-weight: 700;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(79, 124, 255, 0.2);
+}
+
+.enter-tests-patient-details {
+  flex: 1;
+}
+
+.enter-tests-patient-name {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.enter-tests-patient-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: #64748b;
+}
+
+.enter-tests-status {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0 1rem;
+  border-left: 1px solid rgba(203, 213, 225, 0.6);
+}
+
+.enter-tests-tests-count {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #4F7CFF;
+}
+
+.enter-tests-content {
+  padding: 1rem 0;
+}
+
+.enter-tests-loading,
+.enter-tests-error,
+.enter-tests-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  padding: 2rem;
+  text-align: center;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.55) 0%, rgba(248, 251, 255, 0.45) 100%);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(30px);
+  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.08);
+}
+
+.enter-tests-error p,
+.enter-tests-empty p,
+.enter-tests-loading {
+  margin: 0 0 1.5rem 0;
+  font-size: 1.125rem;
+  color: #64748b;
+}
+
+.enter-tests-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.enter-tests-group {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.75) 0%, rgba(248, 251, 255, 0.65) 100%);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.08);
+  backdrop-filter: blur(30px);
+  transition: all 0.3s ease;
+}
+
+.enter-tests-group:hover {
+  border-color: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 24px 72px rgba(15, 23, 42, 0.12);
+}
+
+.enter-tests-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 1.5rem;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.enter-tests-group-header:hover {
+  background: rgba(79, 124, 255, 0.05);
+}
+
+.enter-tests-group-info {
+  flex: 1;
+  text-align: left;
+}
+
+.enter-tests-group-title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.enter-tests-group-subtitle {
+  margin: 0.5rem 0 0 0;
+  font-size: 0.875rem;
+  color: #64748b;
+}
+
+.enter-tests-group-meta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.enter-tests-status-pill {
+  display: inline-block;
+  padding: 0.375rem 1rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.enter-tests-status-pill--in-progress {
+  background: rgba(59, 130, 246, 0.1);
+  color: #1e40af;
+}
+
+.enter-tests-status-pill--not-started {
+  background: rgba(156, 163, 175, 0.1);
+  color: #4b5563;
+}
+
+.enter-tests-status-pill--completed {
+  background: rgba(34, 197, 94, 0.1);
+  color: #15803d;
+}
+
+.enter-tests-chevron {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(79, 124, 255, 0.1);
+  transition: all 0.2s ease;
+}
+
+.enter-tests-chevron.open {
+  background: rgba(79, 124, 255, 0.15);
+  transform: scaleY(-1);
+}
+
+.enter-tests-chevron svg {
+  width: 20px;
+  height: 20px;
+  color: #4F7CFF;
+}
+
+.enter-tests-group-body {
+  padding: 0 1.5rem 1.5rem 1.5rem;
+  border-top: 1px solid rgba(203, 213, 225, 0.6);
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.enter-tests-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.enter-tests-table-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 1rem;
+  padding: 1rem;
+  background: rgba(79, 124, 255, 0.08);
+  border-radius: 12px;
+  margin-bottom: 1rem;
+  margin-top: 1rem;
+  font-weight: 600;
+  color: #0f172a;
+  font-size: 0.875rem;
+}
+
+.enter-tests-table-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 1rem;
+  padding: 1rem;
+  align-items: center;
+  border-radius: 12px;
+  margin-bottom: 0.75rem;
+  background: rgba(255, 255, 255, 0.5);
+  transition: all 0.2s ease;
+}
+
+.enter-tests-table-row:hover {
+  background: rgba(79, 124, 255, 0.08);
+}
+
+.enter-tests-table-cell {
+  display: flex;
+  align-items: center;
+}
+
+.enter-tests-param-label {
+  font-weight: 500;
+  color: #0f172a;
+  font-size: 0.95rem;
+}
+
+.enter-tests-input {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid rgba(203, 213, 225, 0.8);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  transition: all 0.2s ease;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.enter-tests-input:focus {
+  outline: none;
+  border-color: #4F7CFF;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(79, 124, 255, 0.12);
+}
+
+.enter-tests-input::placeholder {
+  color: #cbd5e1;
+}
+
+.enter-tests-unit,
+.enter-tests-range {
+  font-size: 0.875rem;
+  color: #64748b;
+}
+
+.enter-tests-range {
+  font-weight: 500;
+  color: #4F7CFF;
+}
+
+.enter-tests-footer {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(203, 213, 225, 0.6);
+}
+
+.enter-tests-button {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.enter-tests-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.enter-tests-button--primary {
+  background: linear-gradient(135deg, #4F7CFF, #7C5CFF);
+  color: white;
+  box-shadow: 0 4px 12px rgba(79, 124, 255, 0.3);
+}
+
+.enter-tests-button--primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(79, 124, 255, 0.4);
+}
+
+.enter-tests-button--primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.enter-tests-button--secondary {
+  background: rgba(79, 124, 255, 0.1);
+  color: #4F7CFF;
+  border: 1px solid rgba(79, 124, 255, 0.3);
+}
+
+.enter-tests-button--secondary:hover:not(:disabled) {
+  background: rgba(79, 124, 255, 0.15);
+  border-color: #4F7CFF;
+}
+
+.enter-tests-button--tertiary {
+  background: transparent;
+  color: #64748b;
+  border: 1px solid rgba(203, 213, 225, 0.7);
+}
+
+.enter-tests-button--tertiary:hover:not(:disabled) {
+  background: rgba(203, 213, 225, 0.15);
+  border-color: rgba(203, 213, 225, 0.9);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .enter-tests-page {
+    padding: 1rem;
+  }
+
+  .enter-tests-header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .enter-tests-patient-info {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+    flex: 1;
+    flex-wrap: wrap;
+  }
+
+  .enter-tests-patient-avatar {
+    width: 48px;
+    height: 48px;
+    font-size: 1.1rem;
+  }
+
+  .enter-tests-patient-name {
+    font-size: 1.25rem;
+  }
+
+  .enter-tests-patient-meta {
+    gap: 0.4rem;
+    margin-top: 0.35rem;
+    font-size: 0.8rem;
+  }
+
+  .enter-tests-status {
+    border-left: none;
+    border-top: none;
+    padding: 0;
+    margin-left: auto;
+  }
+
+  .enter-tests-group-header {
+    padding: 1.25rem 1rem;
+  }
+
+  .enter-tests-table-header {
+    display: none;
+  }
+
+  .enter-tests-table-row {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .enter-tests-table-cell {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  .enter-tests-table-cell::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #4F7CFF;
+    font-size: 0.75rem;
+  }
+
+  .enter-tests-footer {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .enter-tests-button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 576px) {
+  .enter-tests-header {
+    flex-wrap: wrap;
+  }
+
+  .enter-tests-status {
+    width: 100%;
+    margin-top: 0.5rem;
+    border-top: 1px solid rgba(203, 213, 225, 0.6);
+    padding-top: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .enter-tests-page {
+    padding: 0.5rem;
+  }
+
+  .enter-tests-patient-avatar {
+    width: 42px;
+    height: 42px;
+    font-size: 0.95rem;
+  }
+
+  .enter-tests-patient-name {
+    font-size: 1.15rem;
+  }
+
+  .enter-tests-table-cell {
+    grid-template-columns: 90px 1fr;
+  }
+
+  .widal-entry-grid {
+    grid-template-columns: 1fr !important;
+    gap: 0.5rem !important;
+  }
+}
+
+
+/* ========================================================
+   NORMAL RANGE EDITING STYLES
+   ======================================================== */
+.enter-tests-range-display {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.enter-tests-page button.enter-tests-range-edit-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: #4F7CFF !important;
+  cursor: pointer;
+  padding: 0.25rem;
+  border-radius: 6px;
+  opacity: 1;
+  transition: all 0.2s ease;
+  width: 24px;
+  height: 24px;
+}
+
+.enter-tests-page button.enter-tests-range-edit-trigger:focus {
+  opacity: 1;
+}
+
+.enter-tests-page button.enter-tests-range-edit-trigger:hover {
+  background: rgba(79, 124, 255, 0.1);
+  color: #3b5ccc !important;
+}
+
+.enter-tests-range-edit-row {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.enter-tests-range-input {
+  width: 110px;
+  height: 32px;
+  padding: 0 0.5rem;
+  border-radius: 8px;
+  border: 1px solid rgba(79, 124, 255, 0.4);
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.enter-tests-range-input:focus {
+  outline: none;
+  border-color: #4F7CFF;
+  box-shadow: 0 0 0 3px rgba(79, 124, 255, 0.12);
+}
+
+.enter-tests-page button.enter-tests-range-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.enter-tests-page button.enter-tests-range-btn--confirm {
+  background: rgba(34, 197, 94, 0.12);
+  color: #15803d !important;
+}
+
+.enter-tests-page button.enter-tests-range-btn--confirm:hover {
+  background: rgba(34, 197, 94, 0.24);
+  color: #15803d !important;
+}
+
+.enter-tests-page button.enter-tests-range-btn--cancel {
+  background: rgba(239, 68, 68, 0.12);
+  color: #b91c1c !important;
+}
+
+.enter-tests-page button.enter-tests-range-btn--cancel:hover {
+  background: rgba(239, 68, 68, 0.24);
+  color: #b91c1c !important;
+}
+
+/* ========================================================
+   WIDAL CUSTOM RESULT ENTRY UI
+   ======================================================== */
+.widal-entry-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem 1.25rem;
+  width: 100%;
+  padding: 0.5rem 0;
+}
+
+.widal-entry-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.widal-entry-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.widal-select {
+  width: 100%;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid rgba(203, 213, 225, 0.8);
+  border-radius: 8px;
+  font-size: 0.88rem;
+  outline: none;
+  background: #ffffff;
+  color: #0f172a;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.widal-select:focus {
+  border-color: #4F7CFF;
+  box-shadow: 0 0 0 3px rgba(79, 124, 255, 0.12);
+  background: white;
+}
+

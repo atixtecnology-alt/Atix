@@ -1,0 +1,590 @@
+/* =========================
+SAMPLE TABLE
+========================= */
+
+.sample-table-wrapper {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.sample-table-card {
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.8) 100%);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 32px rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+  width: 100%;
+  max-width: 100%;
+}
+
+.sample-table-container {
+  overflow-x: auto;
+  overflow-y: auto;
+  max-height: 580px;
+  -webkit-overflow-scrolling: touch;
+  width: 100%;
+  max-width: 100%;
+}
+
+.sample-table {
+  width: 100%;
+  table-layout: auto;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  min-width: max-content;
+}
+
+/* =========================
+TABLE HEADER
+========================= */
+
+.sample-table-header {
+  background: linear-gradient(90deg, #f1f5f9 0%, #e2e8f0 100%);
+  border-bottom: 2px solid rgba(226, 232, 240, 0.8);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.sample-table-header-cell {
+  padding: 0.75rem 0.75rem;
+  text-align: left;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: #64748b;
+  white-space: nowrap;
+  user-select: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sample-table-header-cell--checkbox {
+  width: 40px;
+  text-align: center;
+  flex-shrink: 0;
+  padding: 0.5rem 0.25rem;
+}
+
+.sample-table-header-cell--id {
+  width: 110px;
+  flex-shrink: 0;
+}
+
+.sample-table-header-cell--accession {
+  width: 95px;
+  flex-shrink: 0;
+}
+
+.sample-table-header-cell--patient {
+  width: 160px;
+  flex-shrink: 0;
+}
+
+.sample-table-header-cell--sampletype {
+  width: 100px;
+  flex-shrink: 0;
+}
+
+.sample-table-header-cell--collection {
+  width: 115px;
+  flex-shrink: 0;
+}
+
+.sample-table-header-cell--status {
+  width: 110px;
+  flex-shrink: 0;
+}
+
+.sample-table-header-cell--priority {
+  width: 85px;
+  flex-shrink: 0;
+}
+
+.sample-table-header-cell--updated {
+  width: 115px;
+  flex-shrink: 0;
+}
+
+.sample-table-header-cell--actions {
+  width: 50px;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+/* =========================
+TABLE CHECKBOX
+========================= */
+
+.sample-table-checkbox {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  border: 1.5px solid #cbd5e1;
+  cursor: pointer;
+  accent-color: #3b82f6;
+  transition: all 0.2s ease;
+}
+
+.sample-table-checkbox:hover {
+  border-color: #94a3b8;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* =========================
+TABLE BODY
+========================= */
+
+.sample-table-body {
+  background: white;
+}
+
+.sample-table-row {
+  border-bottom: 1px solid rgba(226, 232, 240, 0.5);
+  transition: background-color 0.15s ease;
+}
+
+.sample-table-row:hover {
+  background-color: rgba(59, 130, 246, 0.02);
+}
+
+/* =========================
+TABLE CELLS
+========================= */
+
+.sample-table-cell {
+  padding: 0.875rem 0.75rem;
+  text-align: left;
+  color: #334155;
+  font-size: 0.875rem;
+  height: 60px;
+  vertical-align: middle;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sample-table-cell--checkbox {
+  width: 40px;
+  text-align: center;
+  flex-shrink: 0;
+  padding: 0.5rem 0.25rem;
+  white-space: normal;
+}
+
+.sample-table-cell--id {
+  width: 110px;
+  flex-shrink: 0;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.sample-table-cell--accession {
+  width: 95px;
+  flex-shrink: 0;
+  color: #475569;
+  font-size: 0.8125rem;
+}
+
+.sample-table-cell--patient {
+  width: 160px;
+  flex-shrink: 0;
+}
+
+.sample-table-cell--sampletype {
+  width: 100px;
+  flex-shrink: 0;
+}
+
+.sample-table-cell--collection {
+  width: 115px;
+  flex-shrink: 0;
+}
+
+.sample-table-cell--status {
+  width: 110px;
+  flex-shrink: 0;
+}
+
+.sample-table-cell--priority {
+  width: 85px;
+  flex-shrink: 0;
+}
+
+.sample-table-cell--updated {
+  width: 115px;
+  flex-shrink: 0;
+}
+
+.sample-table-cell--actions {
+  width: 50px;
+  flex-shrink: 0;
+  text-align: center;
+  white-space: normal;
+}
+
+/* =========================
+SAMPLE ID LINK
+========================= */
+
+.sample-id-link {
+  color: #2563eb;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.sample-id-link:hover {
+  color: #1d4ed8;
+  text-decoration: underline;
+}
+
+/* =========================
+SAMPLE PATIENT INFO
+========================= */
+
+.sample-patient-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  white-space: normal;
+}
+
+.sample-patient-name {
+  font-weight: 600;
+  color: #1e293b;
+  font-size: 0.875rem;
+}
+
+.sample-patient-details {
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+/* =========================
+SAMPLE TYPE BADGE
+========================= */
+
+.sample-type-badge {
+  display: inline-block;
+  padding: 0.35rem 0.65rem;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(79, 172, 254, 0.1) 0%, rgba(147, 197, 253, 0.1) 100%);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  color: #1e40af;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+/* =========================
+DATE & TIME DISPLAY
+========================= */
+
+.sample-date-time {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  white-space: normal;
+}
+
+.sample-date {
+  font-weight: 500;
+  color: #1e293b;
+  font-size: 0.875rem;
+}
+
+.sample-time {
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+/* =========================
+STATUS BADGE
+========================= */
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 14px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-transform: capitalize;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.status-dot--in-progress {
+  background-color: #3b82f6;
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.status-dot--under-review {
+  background-color: #eab308;
+}
+
+.status-dot--completed {
+  background-color: #10b981;
+}
+
+.status-dot--on-hold {
+  background-color: #ef4444;
+}
+
+/* Status Badge Styles */
+.status-badge--in-progress {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(147, 197, 253, 0.1) 100%);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  color: #1e40af;
+}
+
+.status-badge--under-review {
+  background: linear-gradient(135deg, rgba(234, 179, 8, 0.1) 0%, rgba(253, 224, 71, 0.1) 100%);
+  border: 1px solid rgba(234, 179, 8, 0.3);
+  color: #92400e;
+}
+
+.status-badge--completed {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(167, 243, 208, 0.1) 100%);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: #047857;
+}
+
+.status-badge--on-hold {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.1) 0%, rgba(252, 165, 165, 0.1) 100%);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #991b1b;
+}
+
+.status-badge--default {
+  background: rgba(226, 232, 240, 0.5);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  color: #475569;
+}
+
+/* =========================
+PRIORITY BADGE
+========================= */
+
+.priority-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 14px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-transform: capitalize;
+}
+
+.priority-icon {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.priority-badge--high {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.1) 0%, rgba(252, 165, 165, 0.1) 100%);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #991b1b;
+}
+
+.priority-badge--medium {
+  background: linear-gradient(135deg, rgba(234, 179, 8, 0.1) 0%, rgba(253, 224, 71, 0.1) 100%);
+  border: 1px solid rgba(234, 179, 8, 0.3);
+  color: #92400e;
+}
+
+.priority-badge--low {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(147, 197, 253, 0.1) 100%);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  color: #1e40af;
+}
+
+.priority-badge--default {
+  background: rgba(226, 232, 240, 0.5);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  color: #475569;
+}
+
+/* =========================
+ACTION BUTTONS
+========================= */
+
+.sample-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(255, 255, 255, 0.8);
+  color: #64748b;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.sample-action-btn:hover {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: rgba(59, 130, 246, 0.3);
+  color: #3b82f6;
+}
+
+/* =========================
+TABLE FOOTER
+========================= */
+
+.sample-table-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  border-top: 1px solid rgba(226, 232, 240, 0.5);
+  background: rgba(248, 250, 252, 0.5);
+  font-size: 0.875rem;
+  color: #64748b;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.sample-table-info {
+  color: #64748b;
+  font-weight: 500;
+}
+
+.sample-table-pagination {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* =========================
+PAGINATION
+========================= */
+
+.pagination-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 0.5rem;
+  border-radius: 6px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(255, 255, 255, 0.8);
+  color: #64748b;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pagination-btn:hover {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: rgba(59, 130, 246, 0.3);
+  color: #3b82f6;
+}
+
+.pagination-btn--active {
+  background: #3b82f6;
+  border-color: #3b82f6;
+  color: white;
+}
+
+.pagination-btn--prev,
+.pagination-btn--next {
+  font-weight: 600;
+}
+
+/* =========================
+ROWS PER PAGE
+========================= */
+
+.rows-per-page {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: 1rem;
+  padding-left: 1rem;
+  border-left: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.rows-per-page-select {
+  padding: 0.35rem 0.5rem;
+  border-radius: 6px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(255, 255, 255, 0.8);
+  color: #64748b;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.rows-per-page-select:hover {
+  border-color: rgba(59, 130, 246, 0.3);
+  background: rgba(59, 130, 246, 0.05);
+}
+
+/* =========================
+RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 1024px) {
+  .sample-table-cell,
+  .sample-table-header-cell {
+    padding: 0.625rem 0.5rem;
+    font-size: 0.8125rem;
+  }
+
+  .sample-table-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .rows-per-page {
+    margin-left: 0;
+    padding-left: 0;
+    border-left: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .sample-table-header-cell--accession,
+  .sample-table-header-cell--priority,
+  .sample-table-cell--accession,
+  .sample-table-cell--priority {
+    display: none;
+  }
+
+  .sample-table-container {
+    overflow-x: auto;
+  }
+}
+
+/* Pulse animation */
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}

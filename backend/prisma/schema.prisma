@@ -1,0 +1,476 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum RoleName {
+  SUPER_ADMIN
+  LAB_ADMIN
+  PATHOLOGIST
+  TECHNICIAN
+  RECEPTIONIST
+  DOCTOR
+  BILLING_ADMIN
+  INVENTORY_MANAGER
+}
+
+enum PermissionName {
+  MANAGE_USERS
+  MANAGE_PATIENTS
+  MANAGE_TESTS
+  VIEW_REPORTS
+  MANAGE_BILLING
+  MANAGE_INVENTORY
+  VIEW_AUDIT_LOGS
+  MANAGE_NOTIFICATIONS
+  MANAGE_LICENSES
+}
+
+enum ReportStatus {
+  DRAFT
+  PENDING_REVIEW
+  FINALIZED
+  CRITICAL
+  ARCHIVED
+}
+
+enum PaymentStatus {
+  PAID
+  UNPAID
+  PARTIAL
+  REFUNDED
+}
+
+enum SampleStatus {
+  REQUESTED
+  COLLECTED
+  IN_TRANSIT
+  RECEIVED
+  REJECTED
+  COMPLETED
+}
+
+enum OrderStatus {
+  OPEN
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+  ON_HOLD
+}
+
+enum InvoiceStatus {
+  DRAFT
+  ISSUED
+  PAID
+  OVERDUE
+  CANCELLED
+}
+
+enum NotificationType {
+  SYSTEM
+  TASK
+  ALERT
+  REMINDER
+}
+
+enum LicenseStatus {
+  ACTIVE
+  EXPIRED
+  SUSPENDED
+  REVOKED
+}
+
+model User {
+  id            String      @id @default(uuid())
+  email         String      @unique
+  firstName     String
+  lastName      String
+  password      String
+  isActive      Boolean     @default(true)
+  role          Role        @relation(fields: [roleId], references: [id])
+  roleId        String
+  doctor        Doctor?     @relation(fields: [doctorId], references: [id])
+  doctorId      String?     @unique
+  notifications Notification[]
+  triggeredAlerts AIAlert[] @relation("AIAlertTriggeredBy")
+  resolvedAlerts  AIAlert[] @relation("AIAlertResolvedBy")
+  auditLogs     AuditLog[]  @relation("userAuditLogs")
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  lastLogin     DateTime?
+
+  @@index([email])
+  @@index([roleId])
+}
+
+model Role {
+  id          String           @id @default(uuid())
+  name        RoleName         @unique
+  description String?
+  users       User[]
+  permissions RolePermission[]
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+}
+
+model Permission {
+  id          String           @id @default(uuid())
+  name        PermissionName   @unique
+  description String?
+  roles       RolePermission[]
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+}
+
+model RolePermission {
+  id           String     @id @default(uuid())
+  role         Role       @relation(fields: [roleId], references: [id])
+  roleId       String
+  permission   Permission @relation(fields: [permissionId], references: [id])
+  permissionId String
+  createdAt    DateTime   @default(now())
+
+  @@unique([roleId, permissionId])
+  @@index([roleId])
+  @@index([permissionId])
+}
+
+model Patient {
+  id              String           @id @default(uuid())
+  patientIdentifier String         @unique
+  firstName       String
+  lastName        String
+  dateOfBirth     DateTime
+  gender          String
+  photo           String?
+  bloodGroup      String?
+  email           String?          @unique
+  phone           String?
+  address         String?
+  emergencyContact String?
+  externalId      String?          @unique
+  medicalHistory  String?
+  doctor          Doctor?          @relation(fields: [doctorId], references: [id])
+  doctorId        String?
+  orders          PatientOrder[]
+  invoices        Invoice[]
+  reports         Report[]
+  aiAlerts        AIAlert[]
+  notifications   Notification[]
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+
+  @@index([patientIdentifier])
+  @@index([doctorId])
+}
+
+model Doctor {
+  id           String        @id @default(uuid())
+  firstName    String
+  lastName     String
+  email        String        @unique
+  phone        String?
+  specialty    String
+  department   String?
+  licenseNumber String       @unique
+  address      String?
+  incentive    Float?        @default(0)
+  active       Boolean       @default(true)
+  user         User?         @relation(fields: [userId], references: [id])
+  userId       String?       @unique
+  patients     Patient[]
+  orders       PatientOrder[]
+  reports      Report[]      @relation("pathologistReports")
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  @@index([email])
+  @@index([licenseNumber])
+}
+
+model TestCategory {
+  id          String      @id @default(uuid())
+  name        String      @unique
+  description String?
+  tests       LabTest[]
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+}
+
+model LabTest {
+  id             String        @id @default(uuid())
+  name           String
+  code           String        @unique
+  category       TestCategory  @relation(fields: [categoryId], references: [id])
+  categoryId     String
+  description    String?
+  sampleType     String
+  durationMinutes Int
+  price          Float
+  isPanel        Boolean       @default(false)
+  isActive       Boolean       @default(true)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  @@index([categoryId])
+  @@index([code])
+}
+
+model PatientOrder {
+  id             String        @id @default(uuid())
+  orderNumber    String        @unique
+  patient        Patient       @relation(fields: [patientId], references: [id])
+  patientId      String
+  doctor         Doctor?       @relation(fields: [doctorId], references: [id])
+  doctorId       String?
+  requestedAt    DateTime      @default(now())
+  status         OrderStatus   @default(OPEN)
+  notes          String?
+  tests          OrderTest[]
+  samples        SampleCollection[]
+  report         Report?
+  invoice        Invoice?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  @@index([patientId])
+  @@index([doctorId])
+  @@index([status])
+}
+
+model OrderTest {
+  id             String        @id @default(uuid())
+  order          PatientOrder  @relation(fields: [orderId], references: [id])
+  orderId        String
+  labTest        LabTest       @relation(fields: [labTestId], references: [id])
+  labTestId      String
+  requestedAt    DateTime      @default(now())
+  performedAt    DateTime?
+  resultData     String?
+  resultNote     String?
+  status         SampleStatus  @default(REQUESTED)
+  price          Float
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  sample         SampleCollection?
+  reportItem     ReportItem?
+
+  @@index([orderId])
+  @@index([labTestId])
+  @@index([status])
+}
+
+model SampleCollection {
+  id              String        @id @default(uuid())
+  sampleNumber    String        @unique
+  orderTest       OrderTest     @relation(fields: [orderTestId], references: [id])
+  orderTestId     String
+  collectedBy     User?         @relation(fields: [collectedById], references: [id])
+  collectedById   String?
+  collectedAt     DateTime?
+  location        String?
+  status          SampleStatus  @default(COLLECTED)
+  temperature     String?
+  notes           String?
+  trackingEntries SampleTracking[]
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  @@index([orderTestId])
+  @@index([status])
+}
+
+model SampleTracking {
+  id               String        @id @default(uuid())
+  sampleCollection SampleCollection @relation(fields: [sampleCollectionId], references: [id])
+  sampleCollectionId String
+  location         String
+  status           SampleStatus
+  updatedBy        User?          @relation(fields: [updatedById], references: [id])
+  updatedById      String?
+  notes            String?
+  trackedAt        DateTime       @default(now())
+
+  @@index([sampleCollectionId])
+  @@index([status])
+}
+
+model Report {
+  id              String        @id @default(uuid())
+  reportNumber    String        @unique
+  order           PatientOrder  @relation(fields: [orderId], references: [id])
+  orderId         String
+  patient         Patient       @relation(fields: [patientId], references: [id])
+  patientId       String
+  generatedBy     User?         @relation(fields: [generatedById], references: [id])
+  generatedById   String?
+  pathologist     Doctor?       @relation("pathologistReports", fields: [pathologistId], references: [id])
+  pathologistId   String?
+  status          ReportStatus  @default(PENDING_REVIEW)
+  findings        String?
+  conclusion      String?
+  recommendations String?
+  issuedAt        DateTime?
+  reviewedAt      DateTime?
+  reportUrl       String?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  items           ReportItem[]
+
+  @@index([orderId])
+  @@index([patientId])
+  @@index([status])
+}
+
+model ReportItem {
+  id          String   @id @default(uuid())
+  report      Report   @relation(fields: [reportId], references: [id])
+  reportId    String
+  orderTest   OrderTest @relation(fields: [orderTestId], references: [id])
+  orderTestId String
+  parameter   String
+  value       String
+  unit        String?
+  referenceRange String?
+  createdAt   DateTime @default(now())
+
+  @@unique([reportId, orderTestId])
+  @@index([reportId])
+  @@index([orderTestId])
+}
+
+model Invoice {
+  id            String        @id @default(uuid())
+  invoiceNumber String        @unique
+  patient       Patient       @relation(fields: [patientId], references: [id])
+  patientId     String
+  order         PatientOrder? @relation(fields: [orderId], references: [id])
+  orderId       String?       @unique
+  amount        Float
+  tax           Float
+  totalAmount   Float
+  status        InvoiceStatus @default(DRAFT)
+  dueDate       DateTime?
+  issuedAt      DateTime      @default(now())
+  paidAt        DateTime?
+  payments      Payment[]
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  @@index([patientId])
+  @@index([status])
+}
+
+model Payment {
+  id                  String        @id @default(uuid())
+  invoice             Invoice       @relation(fields: [invoiceId], references: [id])
+  invoiceId           String
+  amount              Float
+  method              String
+  status              PaymentStatus @default(PAID)
+  transactionRef      String?       @unique
+  processedBy         User?         @relation(fields: [processedById], references: [id])
+  processedById       String?
+  paidAt              DateTime      @default(now())
+  createdAt           DateTime      @default(now())
+
+  @@index([invoiceId])
+  @@index([status])
+}
+
+model InventoryItem {
+  id             String      @id @default(uuid())
+  sku            String      @unique
+  name           String
+  category       String
+  description    String?
+  quantityOnHand Int
+  reorderLevel   Int
+  unitCost       Float
+  location       String?
+  supplier       String?
+  status         String
+  lastUpdated    DateTime    @updatedAt
+  createdAt      DateTime    @default(now())
+
+  @@index([sku])
+  @@index([category])
+  @@index([status])
+}
+
+model Notification {
+  id             String           @id @default(uuid())
+  recipient      User?            @relation(fields: [recipientId], references: [id])
+  recipientId    String?
+  title          String
+  message        String
+  type           NotificationType @default(SYSTEM)
+  isRead         Boolean          @default(false)
+  metadata       String?
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+
+  @@index([recipientId])
+  @@index([type])
+}
+
+model AIAlert {
+  id             String      @id @default(uuid())
+  patient        Patient?    @relation(fields: [patientId], references: [id])
+  patientId      String?
+  triggeredBy    User?       @relation("AIAlertTriggeredBy", fields: [triggeredById], references: [id])
+  triggeredById  String?
+  severity       String
+  message        String
+  source         String
+  isResolved     Boolean     @default(false)
+  resolvedAt     DateTime?
+  resolvedBy     User?       @relation("AIAlertResolvedBy", fields: [resolvedById], references: [id])
+  resolvedById   String?
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+
+  @@index([patientId])
+  @@index([triggeredById])
+  @@index([severity])
+}
+
+model AuditLog {
+  id           String   @id @default(uuid())
+  user         User?    @relation("userAuditLogs", fields: [userId], references: [id])
+  userId       String?
+  action       String
+  entity       String
+  entityId     String?
+  before       String?
+  after        String?
+  ipAddress    String?
+  userAgent    String?
+  createdAt    DateTime @default(now())
+
+  @@index([userId])
+  @@index([entity, entityId])
+}
+
+model License {
+  id              String      @id @default(uuid())
+  licenseKey      String      @unique
+  organization    String
+  issuedTo        String
+  status          LicenseStatus @default(ACTIVE)
+  issuedAt        DateTime    @default(now())
+  expiresAt       DateTime
+  seats           Int
+  maxDevices      Int
+  notes           String?
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+
+  @@index([licenseKey])
+  @@index([status])
+}
